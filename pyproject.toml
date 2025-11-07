@@ -1,0 +1,51 @@
+[tool.poetry]
+name = "google_generation_service"
+version = "1.0.0"
+description = "Video and Image Generation Libraries"
+authors = ["Dheeraj Nalapat <dheeraj@trypencil.com>"]
+readme = "README.md"
+
+packages = [
+    { include = "generation_service" },
+]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+sentry-sdk = "2.20.0"
+opencv-python = "4.11.0.86"
+Pillow = "11.1.0"
+openai = "^1.76.2"
+langchain = "^0.3.25"
+langchain-core = "^0.3.59"
+langchain-openai = "^0.3.16"
+langchain-community = "^0.3.0"
+langchain-google-vertexai = "^2.0.23"
+tenacity = "<9.0.0"
+google-cloud-aiplatform = "^1.79.0"
+runwayml = "^3.0.4"
+ffmpeg-python = "0.2.0"
+google-genai = "^1.25.0"
+
+
+[tool.poetry.group.dev.dependencies]
+autoflake = "2.2.1"
+black = "25.1.0"
+isort = "6.0.0"
+pre-commit = "4.1.0"
+
+[tool.black]
+line-length = 120
+
+[tool.isort]
+profile = "black"
+line_length = 120
+
+[tool.pylint.messages_control]
+disable = ["broad-except"]
+
+[tool.poetry.scripts]
+test-provider = "scripts.provider_test:main"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

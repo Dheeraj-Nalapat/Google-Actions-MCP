@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "google-image-generation": {
+      "command": "python",
+      "args": ["mcp_server.py"],
+      "env": {
+        "GOOGLE_APPLICATION_CREDENTIALS": "./resources/application_default_credentials.json"
+      }
+    }
+  }
+}
